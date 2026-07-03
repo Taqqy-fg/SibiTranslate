@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SibiTranslate - AI Bahasa Isyarat</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-sign-language"></i> SibiTranslate</h1>
+        <p>Penerjemah Bahasa Isyarat SIBI Real-time (Huruf & Kata)</p>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="main-panel">
+                <div class="video-section">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    <div id="loading" class="overlay-status" style="display:none;">
+                        <i class="fas fa-spinner fa-spin"></i> Memproses...
+                    </div>
+                </div>
+
+                <div class="mode-selector">
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="huruf" checked>
+                        <span class="box"><i class="fas fa-font"></i> Mode Eja (Huruf)</span>
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="kata">
+                        <span class="box"><i class="fas fa-comments"></i> Mode Percakapan (Kata)</span>
+                    </label>
+                </div>
+
+                <div class="controls">
+                    <button id="start-camera" class="btn btn-primary"><i class="fas fa-camera"></i> Buka Kamera</button>
+                    
+                    <button id="start-translate" class="btn btn-success" disabled><i class="fas fa-play"></i> Mulai Terjemahkan</button>
+                    <button id="stop-translate" class="btn btn-danger" style="display:none;"><i class="fas fa-pause"></i> Stop</button>
+                </div>
+            </div>
+
+            <div class="side-panel">
+                <div class="result-card">
+                    <h3>Hasil Terjemahan</h3>
+                    <div class="translation-box">
+                        <p id="translation-text">...</p>
+                    </div>
+                    <div class="confidence-box">
+                        <span>Akurasi: </span>
+                        <span id="confidence-score">0%</span>
+                    </div>
+                    <button id="speak" class="btn btn-speech"><i class="fas fa-volume-up"></i> Putar Suara</button>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Grafik Akurasi Real-time</h3>
+                    <canvas id="accuracyChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Tim Computer Vision SIBI  | Rofi, Naziril, Taqqy, Nabil.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
